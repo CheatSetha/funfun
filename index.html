@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Date With Me 💖</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffd7e6, #f2dcff, #d8f0ff);
+      position: relative;
+    }
+
+    .floating {
+      position: absolute;
+      font-size: 2rem;
+      opacity: 0.8;
+      animation: floaty 5s ease-in-out infinite;
+      user-select: none;
+    }
+
+    .f1 { top: 30px; left: 60px; }
+    .f2 { top: 70px; right: 80px; }
+    .f3 { top: 140px; right: 40px; }
+    .f4 { bottom: 120px; right: 70px; }
+    .f5 { bottom: 60px; left: 130px; }
+    .f6 { top: 200px; left: 40px; }
+    .f7 { bottom: 40px; right: 140px; }
+
+    @keyframes floaty {
+      0%,100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .card {
+      width: 94%;
+      max-width: 900px;
+      min-height: 630px;
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(18px);
+      border-radius: 34px;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.12);
+      border: 1px solid rgba(255,255,255,0.35);
+      position: relative;
+      padding: 70px 30px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .small-text {
+      color: #7f558d;
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .small-text span {
+      color: #ff4f9d;
+    }
+
+    .question-text {
+      color: #7f558d;
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 50px;
+    }
+
+    .emoji {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      margin-bottom: 35px;
+      animation: floaty 3s ease-in-out infinite;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.15));
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      line-height: 1.15;
+      max-width: 700px;
+      margin: auto;
+      font-weight: 800;
+      color: #6d2391;
+    }
+
+    h1 span {
+      color: #ff3f98;
+    }
+
+    .sub {
+      margin-top: 10px;
+      color: #9a73a4;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .buttons {
+      position: relative;
+      margin-top: 40px;
+      height: 180px;
+    }
+
+    button {
+      border: none;
+      border-radius: 20px;
+      padding: 18px 38px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+      position: absolute;
+    }
+
+    #yesBtn {
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #ff5ca8, #ff87c5);
+      color: white;
+      box-shadow: 0 10px 25px rgba(255,92,168,0.35);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255,255,255,0.5);
+    }
+
+    #yesBtn:hover {
+      transform: translateX(-50%) scale(1.06);
+    }
+
+    #noBtn {
+      left: 50%;
+      top: 85px;
+      transform: translateX(-50%);
+      background: rgba(255,255,255,0.7);
+      color: #7d2b91;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      border: 2px solid rgba(255,255,255,0.8);
+    }
+
+    .result {
+      position: absolute;
+      top: 90%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+      margin-top: 0;
+      color: #ff3f98;
+      font-size: 1.8rem;
+      font-weight: 800;
+      display: none;
+      animation: pop .4s ease;
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(0.6);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .heart {
+      position: fixed;
+      font-size: 24px;
+      animation: rise linear forwards;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .bfPicture {
+      position: fixed;
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      animation: rise linear forwards;
+      pointer-events: none;
+      z-index: 999;
+      clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 50% 85%, 18% 100%, 0% 38%);
+      border-radius: 0;
+    }
+
+    @keyframes rise {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-120vh) scale(1.5) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .card {
+        min-height: 100vh;
+        border-radius: 0;
+        padding-top: 80px;
+        padding-left: 15px;
+        padding-right: 15px;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+      }
+
+      .small-text {
+        font-size: 1.6rem;
+      }
+
+      .question-text {
+        font-size: 1rem;
+      }
+
+      .emoji {
+        width: 120px;
+        height: 120px;
+      }
+
+      .buttons {
+        height: auto;
+        margin-top: 50px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+        justify-content: center;
+      }
+
+      button {
+        position: static;
+        transform: none !important;
+        width: 100%;
+        max-width: 300px;
+        padding: 15px 25px;
+        font-size: 1rem;
+        border-radius: 15px;
+      }
+
+      #yesBtn {
+        left: auto;
+        transform: none !important;
+      }
+
+      #yesBtn:hover {
+        transform: scale(1.05) !important;
+      }
+
+      #noBtn {
+        left: auto;
+        top: auto;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-circle bg1"></div>
+  <div class="bg-circle bg2"></div>
+
+  <div class="floating f1">🌸</div>
+  <div class="floating f2">💖</div>
+  <div class="floating f3">🎀</div>
+  <div class="floating f4">🌷</div>
+  <div class="floating f5">🍬</div>
+  <div class="floating f6">🫶</div>
+  <div class="floating f7">💕</div>
+
+  <div class="card">
+
+    <div class="small-text">yo babe <span>💫</span></div>
+
+    <div class="question-text">
+      ngl i gotta ask u smth real quick
+    </div>
+
+    <img
+      class="emoji"
+      src="gf.JPG"
+      alt="Cute Cat"
+    />
+
+    <h1>
+      do you <span>love</span> me fr fr?? 🥺
+    </h1>
+
+    <div class="sub">
+      no cap... there kinda IS pressure tho 💀
+    </div>
+
+    <div class="buttons">
+      <button id="yesBtn">yes omg yes!! 💖</button>
+      <button id="noBtn">nah 🧸</button>
+    </div>
+
+    <div class="result" id="result">
+      OMGGGG YAYYYYY 💖✨
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const result = document.getElementById('result');
+    let lastMoveTime = 0;
+    const moveCooldown = 300; // milliseconds between moves
+
+    function moveButton(event) {
+      const now = Date.now();
+      if (now - lastMoveTime < moveCooldown) return;
+      lastMoveTime = now;
+
+      const moveDistance = 100;
+      const padding = 30;
+
+      // Get random direction (up, down, left, right)
+      const directions = [
+        { x: moveDistance, y: -moveDistance },
+        { x: moveDistance, y: moveDistance },
+        { x: -moveDistance, y: -moveDistance },
+        { x: -moveDistance, y: moveDistance }
+      ];
+      const randomDir = directions[Math.floor(Math.random() * directions.length)];
+
+      let newX = event.clientX + randomDir.x;
+      let newY = event.clientY + randomDir.y;
+
+      const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+      const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+      newX = Math.max(padding, Math.min(newX, maxX));
+      newY = Math.max(padding, Math.min(newY, maxY));
+
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = newX + 'px';
+      noBtn.style.top = newY + 'px';
+      noBtn.style.right = 'auto';
+      noBtn.style.zIndex = '9999';
+    }
+
+    noBtn.addEventListener('mouseenter', moveButton);
+    noBtn.addEventListener('click', moveButton);
+
+    noBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+
+      const touch = e.touches[0];
+
+      moveButton({
+        clientX: touch.clientX,
+        clientY: touch.clientY
+      });
+    });
+
+    document.addEventListener('touchmove', (e) => {
+      const touch = e.touches[0];
+
+      const rect = noBtn.getBoundingClientRect();
+
+      const distanceX = Math.abs(touch.clientX - (rect.left + rect.width / 2));
+      const distanceY = Math.abs(touch.clientY - (rect.top + rect.height / 2));
+
+      if(distanceX < 80 && distanceY < 80) {
+        moveButton({
+          clientX: touch.clientX,
+          clientY: touch.clientY
+        });
+      }
+    });
+
+    yesBtn.addEventListener('click', () => {
+      result.style.display = 'block';
+
+      for(let i = 0; i < 40; i++) {
+        createHeart();
+      }
+    });
+
+    function createHeart() {
+      const isImage = Math.random() > 0.5; // 50% chance to create image instead of emoji
+      
+      if (isImage) {
+        const img = document.createElement('img');
+        img.className = 'bfPicture';
+        img.src = 'bf.jpg';
+        img.alt = 'bf';
+
+        img.style.left = Math.random() * window.innerWidth + 'px';
+        img.style.top = window.innerHeight + 'px';
+        img.style.animationDuration = (3 + Math.random() * 3) + 's';
+
+        document.body.appendChild(img);
+
+        setTimeout(() => {
+          img.remove();
+        }, 6000);
+      } else {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerHTML = '💖';
+
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.top = window.innerHeight + 'px';
+        heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+        heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 6000);
+      }
+    }
+  </script>
+
+</body>
+</html>
